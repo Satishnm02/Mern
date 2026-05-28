@@ -5,7 +5,7 @@ async function run() {
     try {
         await client.connect();
         const db = client.db('college');
-        const students = db.collection('students');
+        const students = db.collection('student1');
 
         const studentData = [
             { usn: '1BM20CS001', name: 'Rahul Kumar', sem:4, year_of_admission:2020},
@@ -24,3 +24,5 @@ async function run() {
     }
 }
 run().catch(console.dir);
+
+// same as 4a
