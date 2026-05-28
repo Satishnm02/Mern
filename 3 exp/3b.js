@@ -1,5 +1,24 @@
-let car ={make:"supra" ,model:"mk4" ,year:"2022"};
-console.log("orignal properties :", Object.keys(car))
+// 1. Define the car object
+let car = {
+    make: "Toyota",
+    model: "Corola",
+    year: 2022
+};
+
+// 2. Print the original object and its properties
+console.log("--- Original Object ---");
+console.log("Car details:", car);
+console.log("Original Properties:", Object.keys(car));
+
+// 3. Delete the second property ('model')
 delete car.model;
-console.log("after deletion :",car)
-console.log("length of object ",Object.keys(car).length)
+
+// 4. Print the object after deletion to verify
+console.log("\n--- After Deletion ---");
+console.log("Updated Car details:", car);
+console.log("Remaining Properties:", Object.keys(car));
+
+// 5. Get and print the length of the object
+const objectLength = Object.keys(car).length;
+
+console.log("\nFinal length of the object is:", objectLength);
