@@ -1,0 +1,116 @@
+========================
+PROGRAM 1(a)
+========================
+
+// Open MongoDB shell
+mongosh
+
+// Switch to database
+use usermanaged
+
+// Show collections
+show collections
+
+// Create collection
+db.createCollection("transactions")
+
+// Verify collection
+show collections
+
+// Exit mongosh
+exit
+
+
+# Go to MongoDB database tools folder
+cd "C:\Users\******\Downloads\mongodb-database-tools-windows-x86_64-100.17.0\mongodb-database-tools-windows-x86_64-100.17.0\bin"
+
+# Import JSON file
+.\mongoimport --db usermanaged --collection transactions --file "C:\Users\*******\OneDrive\Desktop\mern\1st\transaction.json" --jsonArray
+
+
+// Open MongoDB shell again
+mongosh
+
+// Switch to database
+use usermanaged
+
+// Display all records
+db.transactions.find().pretty()
+
+
+
+========================
+PROGRAM 1(b)
+========================
+
+// Open MongoDB shell
+mongosh
+
+// Switch to database
+use usermanaged
+
+// Display existing records
+db.transactions.find().pretty()
+
+// Exit mongosh
+exit
+
+
+# Go to MongoDB database tools folder
+cd "C:\Users\*******\Downloads\mongodb-database-tools-windows-x86_64-100.17.0\mongodb-database-tools-windows-x86_64-100.17.0\bin"
+
+# Upsert records from JSON file
+.\mongoimport --db usermanaged --collection transactions --file "C:\Users\******\OneDrive\Desktop\mern\1st\transaction_upsert.json" --jsonArray --mode upsert --upsertFields _id
+
+
+// Open MongoDB shell again
+mongosh
+
+// Switch to database
+use usermanaged
+
+// Verify updated records
+db.transactions.find().pretty()
+
+
+
+========================
+PROGRAM 2
+========================
+
+// Open MongoDB shell
+mongosh
+
+// Switch to database
+use usermanaged
+
+// Display all records
+db.transactions.find().pretty()
+
+// Find records where name is ballu
+db.transactions.find({ name: "ballu" })
+
+// Find records where payment total is 600
+db.transactions.find({ "payment.total": 600 })
+
+// Find records where payment total is between 300 and 500
+db.transactions.find({
+  "payment.total": {
+    $gt: 300,
+    $lt: 500
+  }
+})
+
+// Find records where transaction price is below 300
+db.transactions.find({ "transaction.price": { $lt: 300 } })
+
+// Calculate total payment amount
+db.transactions.aggregate([
+{
+    $group:
+        {
+            _id: null,
+            totalAmount: { $sum: "$payment.total" }
+        }
+    }
+])

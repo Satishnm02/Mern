@@ -1,0 +1,48 @@
+
+[
+  {
+    "_id": 1,
+    "name": "Satish",
+    "payment": { "total": 600 },
+    "transaction": { "price": 400 },
+    "date": "2024-03-01"
+  },
+
+  {
+    "_id": 2,
+    "name": "Saffice",
+    "payment": { "total": 800 },
+    "transaction": { "price": 350 },
+    "date": "2024-03-02"
+  },
+
+  {
+    "_id": 3,
+    "name": "Bob",
+    "payment": { "total": 200 },
+    "transaction": { "price": 200 },
+    "date": "2024-03-03"
+  },
+
+  {
+    "_id": 4,
+    "name": "Charlie",
+    "payment": { "total": 500 },
+    "transaction": { "price": 550 },
+    "date": "2024-03-04"
+  }
+]
+
+-- execution steps for 1a
+1)mongosh
+2)use usermanaged
+3)show collections
+4)db.createCollection("transactions")
+5)show collections
+6)exit
+7)Go to MongoDB Database Tools Folder
+cd "C:\Users\******\Downloads\mongodb-database-tools-windows-x86_64-100.17.0\mongodb-database-tools-windows-x86_64-100.17.0\bin"
+8).\mongoimport --db usermanaged --collection transactions --file "C:\Users\*****\OneDrive\Desktop\mern\1st\transaction.json" --jsonArray
+9)mongosh
+10)use usermanaged
+11)db.transactions.find().pretty()

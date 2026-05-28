@@ -1,0 +1,46 @@
+[
+  {
+    "_id": 3,
+    "name": "Bob",
+    "payment": { "total": 250 },
+    "transaction": { "price": 450 },
+    "date": "2024-03-03",
+    "status": "updated Record"
+  },
+
+  {
+    "_id": 5,
+    "name": "Satish",
+    "payment": { "total": 1000 },
+    "transaction": { "price": 450 },
+    "date": "2024-03-05",
+    "status": "new upserted Record"
+  }
+]
+-- execution steps for 1a
+// Open MongoDB shell
+1)mongosh
+
+// Switch to database
+2)use usermanaged
+
+// Display existing records
+3)db.transactions.find().pretty()
+
+// Exit mongosh
+4)exit
+
+5)# Go to MongoDB database tools folder
+cd "C:\Users\******\Downloads\mongodb-database-tools-windows-x86_64-100.17.0\mongodb-database-tools-windows-x86_64-100.17.0\bin"
+
+6)# Upsert records from JSON file
+.\mongoimport --db usermanaged --collection transactions --file "C:\Users\******\OneDrive\Desktop\mern\1st\transaction_upsert.json" --jsonArray --mode upsert --upsertFields _id
+
+// Open MongoDB shell again
+7)mongosh
+
+// Switch to database
+8)use usermanaged
+
+// Verify updated and inserted records
+9)db.transactions.find().pretty()
